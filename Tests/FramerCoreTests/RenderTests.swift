@@ -18,6 +18,22 @@ import Testing
         framed.expect(150, 45, .green)
     }
 
+    @Test func unequalCornersAreClippedIndividually() {
+        let geometry = Synthetic.portraitGeometry()
+        let framed = Bitmap(FrameCompositor.composite(FrameCompositor.Input(
+            screenshot: Synthetic.screenshot(size: Synthetic.device.screenSize),
+            frame: Synthetic.frame(),
+            geometry: geometry,
+            cornerRadius: 60,
+            cornerRadii: CornerRadii(topLeft: 0, topRight: 60, bottomRight: 60, bottomLeft: 0)
+        )))
+        framed.expect(30, 40, .blue)                  // square corner keeps the screenshot's own corner
+        framed.expect(30, 559, .blue)
+        framed.expect(269, 40, .clear)                // rounded corners are cut away
+        framed.expect(269, 559, .clear)
+        framed.expect(150, 300, .red)
+    }
+
     @Test func landscapeLeftPutsTopOnLeft() {
         let framed = Bitmap(Synthetic.framed(orientation: .landscape, side: .left))
         #expect(framed.width == 600 && framed.height == 300)

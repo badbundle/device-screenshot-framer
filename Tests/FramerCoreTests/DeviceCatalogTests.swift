@@ -15,6 +15,8 @@ import Testing
         (PixelSize(828, 1792), "iPhone 11"),
         (PixelSize(750, 1334), "iPhone SE"),
         (PixelSize(1260, 2736), "iPhone Air"),
+        (PixelSize(1398, 2034), "iPhone Duo Outer"),
+        (PixelSize(2007, 2853), "iPhone Duo Inner"),
         (PixelSize(2048, 2732), "iPad Pro (12.9-inch) (4th generation)"),
         (PixelSize(2064, 2752), "iPad Pro 13-inch (M4)"),
         (PixelSize(1668, 2388), "iPad Pro (11-inch)"),
@@ -70,7 +72,21 @@ import Testing
         #expect(DeviceCatalog.named("iPhone 15 Pro")?.name == "iPhone 16")
         #expect(DeviceCatalog.named("iPad Pro 13")?.name == "iPad Pro 13-inch (M4)")
         #expect(DeviceCatalog.named("macbook pro (16-inch)")?.name == "MacBook Pro 16")
+        #expect(DeviceCatalog.named("iPhone Duo")?.name == "iPhone Duo Outer")
         #expect(DeviceCatalog.named("Nokia") == nil)
+    }
+
+    @Test func duoOuterScreenHasUnequalCorners() {
+        let outer = DeviceCatalog.named("iPhone Duo Outer")!
+        #expect(outer.cornerRadii == CornerRadii(topLeft: 24, topRight: 177, bottomRight: 177, bottomLeft: 24))
+        #expect(outer.cornerRadius == 177)
+        #expect(DeviceCatalog.named("iPhone 17 Pro")!.cornerRadii == CornerRadii(186))
+    }
+
+    @Test func turnedRadiiFollowTheFrame() {
+        let radii = CornerRadii(topLeft: 1, topRight: 2, bottomRight: 3, bottomLeft: 4)
+        #expect(radii.turned(to: .left) == CornerRadii(topLeft: 2, topRight: 3, bottomRight: 4, bottomLeft: 1))
+        #expect(radii.turned(to: .right) == CornerRadii(topLeft: 4, topRight: 1, bottomRight: 2, bottomLeft: 3))
     }
 
     @Test func tableIsConsistent() {
@@ -101,6 +117,8 @@ import Testing
         #expect(air.frameFilename(color: "Sky Blue") == "Apple iPad Air (2019) 2020 Sky Blue Portrait.png")
         let pro = DeviceCatalog.named("iPhone 17 Pro")!
         #expect(pro.frameFilename(color: "Deep Blue") == "Apple iPhone 17 Pro Deep Blue.png")
+        let duo = DeviceCatalog.named("iPhone Duo Outer")!
+        #expect(duo.frameFilename(color: "Star White") == "Apple iPhone Duo Outer Star White.png")
         let mac = DeviceCatalog.named("MacBook Air")!
         #expect(mac.frameFilename(color: "Space Gray") == "Apple MacBook Air Space Gray.png")
     }

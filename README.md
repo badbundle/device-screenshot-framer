@@ -565,6 +565,8 @@ Detection is by exact pixel size. `framer list-devices` prints the full table. `
 | 1242×2208 | iPhone 8 Plus | iPhone 7 Plus, 6s Plus |
 | 750×1334 | iPhone SE | iPhone 8, 7, 6s |
 | 640×1136 | iPhone 5s | iPhone 5c |
+| 2007×2853 | iPhone Duo Inner | — |
+| 1398×2034 | iPhone Duo Outer | iPhone Duo |
 | 2064×2752 | iPad Pro 13-inch (M4) | iPad Air 13-inch |
 | 2048×2732 | iPad Pro (12.9-inch) (4th generation) | iPad Pro |
 | 1668×2420 | iPad Pro 11-inch (M4) | — |
@@ -579,6 +581,8 @@ Detection is by exact pixel size. `framer list-devices` prints the full table. `
 | 1280×800 | MacBook Pro (13-inch, 2012) | — |
 
 Mac sizes are landscape, as the frames are drawn, and are only detected that way round. The four 16:10 sizes the Mac App Store takes are all detected, so a full-screen capture at any of them goes straight into a MacBook.
+
+The iPhone Duo is the folding iPhone. Its two screens are separate devices (`Night Sky` and `Star White` frames). The outer screen's corners differ, 8 pt at the hinge on the left and 59 pt on the right, so the screenshot is clipped with each corner's own radius.
 
 When several devices share a size, the newest is detected by default; pass `--device` to pick another (e.g. `--device "iPhone 16 Pro"` for the titanium frames on a 1206×2622 screenshot).
 
@@ -695,7 +699,7 @@ Lower-level pieces, all public:
 
 | Type | Role |
 |---|---|
-| `DeviceCatalog` / `Device` | The device table: `detect(PixelSize)`, `named(String)`, `macAppStoreSizes`, `macCanvas`. `Device.frameOrientation` says how its frame is drawn, and `canRotate` whether it turns for the other orientation. |
+| `DeviceCatalog` / `Device` | The device table: `detect(PixelSize)`, `named(String)`, `macAppStoreSizes`, `macCanvas`. `Device.cornerRadii` (`CornerRadii`) holds each screen corner's radius; `cornerRadius` is the largest. `Device.frameOrientation` says how its frame is drawn, and `canRotate` whether it turns for the other orientation. |
 | `FrameStore` / `FrameManifest` / `FrameResolver` | Download, cache and resolve frames and their screen offsets. `FrameStore.fetch` is injectable for tests. |
 | `FrameGeometry` / `OrientedGeometry` | Cutout rect, aspect-fill/fit maths, landscape transforms. |
 | `FrameCompositor` | Screenshot + frame → framed `CGImage` at native size. |
