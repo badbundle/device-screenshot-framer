@@ -152,7 +152,8 @@ public struct Renderer: Sendable {
             screenshot: screenshot,
             frame: frameImage,
             geometry: geometry,
-            cornerRadius: device.cornerRadius
+            cornerRadius: device.cornerRadius,
+            cornerRadii: screen.orientation == device.frameOrientation ? device.cornerRadii : device.cornerRadii.turned(to: screen.landscapeSide)
         ))
         let fill = FrameGeometry.aspectFill(content: screenshot.pixelSize, into: geometry.cutout)
         return FramedScreen(framed: framed, screenshot: screenshot, fill: fill)

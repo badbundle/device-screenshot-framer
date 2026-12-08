@@ -1,3 +1,36 @@
+/// Screen corner radii in native pixels, named for the screen in portrait.
+public struct CornerRadii: Sendable, Hashable {
+    public var topLeft: Double
+    public var topRight: Double
+    public var bottomRight: Double
+    public var bottomLeft: Double
+
+    public init(topLeft: Double, topRight: Double, bottomRight: Double, bottomLeft: Double) {
+        self.topLeft = topLeft
+        self.topRight = topRight
+        self.bottomRight = bottomRight
+        self.bottomLeft = bottomLeft
+    }
+
+    public init(_ radius: Double) {
+        self.init(topLeft: radius, topRight: radius, bottomRight: radius, bottomLeft: radius)
+    }
+
+    public var isUniform: Bool { topLeft == topRight && topRight == bottomRight && bottomRight == bottomLeft }
+
+    public func scaled(by factor: Double) -> CornerRadii {
+        CornerRadii(topLeft: topLeft * factor, topRight: topRight * factor, bottomRight: bottomRight * factor, bottomLeft: bottomLeft * factor)
+    }
+
+    /// The radii of a portrait screen after the frame turns a quarter to the given side.
+    public func turned(to side: LandscapeSide) -> CornerRadii {
+        switch side {
+        case .left: CornerRadii(topLeft: topRight, topRight: bottomRight, bottomRight: bottomLeft, bottomLeft: topLeft)
+        case .right: CornerRadii(topLeft: bottomLeft, topRight: topLeft, bottomRight: topRight, bottomLeft: bottomRight)
+        }
+    }
+}
+
 /// A device we know how to frame.
 public struct Device: Sendable, Hashable {
     /// Canonical name, e.g. "iPhone 17 Pro". Also accepted (case-insensitively) as a `--device` value.
@@ -7,8 +40,10 @@ public struct Device: Sendable, Hashable {
     /// Native screenshot size in pixels, in the orientation the frame is drawn in: portrait for iPhone and iPad,
     /// landscape for Mac.
     public let screenSize: PixelSize
-    /// Screen corner radius in native pixels. 0 for square-cornered screens.
+    /// Screen corner radius in native pixels. 0 for square-cornered screens. The largest corner when `cornerRadii` differ.
     public let cornerRadius: Double
+    /// Each corner's radius; all `cornerRadius` unless the screen's corners differ.
+    public let cornerRadii: CornerRadii
     /// When several devices share `screenSize`, the highest priority is auto-detected.
     public let priority: Int
     /// Frame file prefix, e.g. "Apple iPhone 17 Pro". Filename = "\(framePrefix) \(color)\(frameSuffix).png".
@@ -29,6 +64,7 @@ public struct Device: Sendable, Hashable {
         aliases: [String] = [],
         screenSize: PixelSize,
         cornerRadius: Double,
+        cornerRadii: CornerRadii? = nil,
         priority: Int,
         framePrefix: String,
         frameSuffix: String = "",
@@ -41,6 +77,7 @@ public struct Device: Sendable, Hashable {
         self.aliases = aliases
         self.screenSize = screenSize
         self.cornerRadius = cornerRadius
+        self.cornerRadii = cornerRadii ?? CornerRadii(cornerRadius)
         self.priority = priority
         self.framePrefix = framePrefix
         self.frameSuffix = frameSuffix

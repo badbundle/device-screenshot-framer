@@ -2,7 +2,7 @@
 /// iPhone and iPad, landscape for Mac); corner radii are the real display corner radius (points × scale). Frames come from fastlane/frameit-frames; devices that
 /// repo does not cover borrow the closest frame via `frameScreenSize` and are aspect-filled into it.
 public enum DeviceCatalog {
-    public static let all: [Device] = iPhones + iPads + macs
+    public static let all: [Device] = iPhones + folding + iPads + macs
 
     /// The sizes the Mac App Store takes, all 16:10 landscape, smallest first.
     public static let macAppStoreSizes: [PixelSize] = [
@@ -141,6 +141,22 @@ public enum DeviceCatalog {
         Device(name: "iPhone Air", screenSize: PixelSize(1260, 2736), cornerRadius: 186, priority: 100,
                framePrefix: "Apple iPhone 17", frameScreenSize: PixelSize(1206, 2622),
                colors: ["Black", "Lavender", "Mist Blue", "Sage", "White"], defaultColor: "Black"),
+    ]
+
+    // MARK: - Folding iPhone
+
+    // Both screens are the iPhone Duo's. The outer screen's hinge corners (left) are 8 pt and the others 59 pt, at 3x.
+    // The inner radius is measured from the frame's screen mask, not published by Apple.
+    static let folding: [Device] = [
+        // 1398x2034
+        Device(name: "iPhone Duo Outer", aliases: ["iPhone Duo"],
+               screenSize: PixelSize(1398, 2034), cornerRadius: 177,
+               cornerRadii: CornerRadii(topLeft: 24, topRight: 177, bottomRight: 177, bottomLeft: 24), priority: 100,
+               framePrefix: "Apple iPhone Duo Outer", colors: ["Night Sky", "Star White"], defaultColor: "Night Sky"),
+
+        // 2007x2853
+        Device(name: "iPhone Duo Inner", screenSize: PixelSize(2007, 2853), cornerRadius: 147, priority: 100,
+               framePrefix: "Apple iPhone Duo Inner", colors: ["Night Sky", "Star White"], defaultColor: "Night Sky"),
     ]
 
     // MARK: - iPad
