@@ -31,5 +31,13 @@ let package = Package(
             name: "FramerCoreTests",
             dependencies: ["FramerCore"]
         ),
+        .testTarget(
+            name: "framerTests",
+            dependencies: [
+                "framer",
+                "FramerCore",
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            ]
+        ),
     ]
 )

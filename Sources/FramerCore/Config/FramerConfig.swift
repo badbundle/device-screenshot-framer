@@ -21,7 +21,7 @@ public struct FramerConfig: Sendable, Codable, Equatable {
     public var landscapeSide: LandscapeSide
     public var background: BackgroundConfig?
     public var text: TextConfig
-    /// Edge padding in pixels (inset mode). Default: 5% of canvas width.
+    /// Edge padding in pixels (inset mode). Default: 5 % of the canvas's shorter side.
     public var padding: Double?
     /// Gap between text block and device in pixels (inset mode). Default: same as padding.
     public var gap: Double?
@@ -259,10 +259,10 @@ public struct WindowConfig: Sendable, Codable, Equatable {
 
 public struct ShadowConfig: Sendable, Codable, Equatable {
     public var color: RGBAColor
-    /// Blur radius in pixels. Default: 5 % of canvas width.
+    /// Blur radius in pixels. Default: 5 % of the canvas's shorter side.
     public var radius: Double?
     public var offsetX: Double
-    /// Pixels, positive = down. Default: 2 % of canvas width.
+    /// Pixels, positive = down. Default: 2 % of the canvas's shorter side.
     public var offsetY: Double?
 
     public init(color: RGBAColor = ShadowSpec().color, radius: Double? = nil, offsetX: Double = 0, offsetY: Double? = nil) {

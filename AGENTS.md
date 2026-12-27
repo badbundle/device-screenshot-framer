@@ -1,13 +1,23 @@
 # Guidelines for agents
 
-## The README is the spec
+## Where documentation goes
 
-`README.md` documents the public surface of this project: the CLI subcommands and their options, the JSON config schema, the `FramerCore` library API, and the device table. Keep the code consistent with it.
+The CLI's own help is the reference. `README.md` is only an introduction: what the tool does, how to install it, one or two examples, and which help command to run for the rest. Do not add option tables, config keys, device lists or other reference material to it.
 
-- Do not change the behaviour, name or default of anything the README describes without updating the README in the same change.
-- When adding a CLI option, config key or public type, document it in the matching README section (CLI reference, config file reference, library reference).
+| What | Where |
+|---|---|
+| Commands and options | The command's `abstract`, `discussion` and each option's `help`, in `Sources/framer/Commands/` |
+| Config keys, defaults and layout recipes | The key's topic in `Sources/framer/Commands/ConfigCommand.swift` (`framer help config <key>`) |
+| Devices, sizes and colours | `DeviceCatalog`, printed by `framer list-devices` |
+| `FramerCore` API | Doc comments on the public types |
+| Example images and how to make them | `docs/examples/README.md` |
+
+- The help is the spec. Do not change the behaviour, name or default of anything it describes without updating it in the same change.
+- Document a new option, config key or public type in the place above. A test fails if a config key is missing from its help topic, but nothing checks the wording or the defaults.
+- Keep help short: what it does, the values it takes, the default. Lines in `ConfigCommand.swift` stay under 80 columns.
+- Change the README only when the introduction itself is wrong, or for a major new capability, and then in a line or two.
 - Prefer extending the existing shape (same naming conventions, same defaults, same error/warning behaviour) over introducing a parallel way of doing something.
-- If a request conflicts with the README, say so before changing either.
+- If a request conflicts with the help, say so before changing either.
 
 ## Comments
 

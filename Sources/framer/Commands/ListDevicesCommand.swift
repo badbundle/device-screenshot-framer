@@ -5,7 +5,21 @@ import FramerCore
 struct ListDevicesCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "list-devices",
-        abstract: "List supported devices, their screenshot sizes and frame colours."
+        abstract: "List supported devices, their screenshot sizes and frame colours.",
+        discussion: """
+            A screenshot's exact pixel size picks its device. When several share a size the
+            newest wins; force another with --device, or `device` in a config.
+
+            A device with no frame of its own borrows the closest one. The screenshot fills
+            it, so a sliver can hide under the bezel: 16 px at the top and bottom of an
+            11-inch M4 iPad Pro, about 0.7% of a 13-inch iPad, and at most 1 px elsewhere.
+
+            Not detected:
+              iPad mini 6 and 7       The nearest frame crops 3%. To accept that, force
+                                      "iPad Air (2020)".
+              MacBooks with a notch   No frame exists. Show the capture as a window, or
+                                      crop it to 16:10.
+            """
     )
 
     @Flag(name: .long, help: "Output as JSON.")

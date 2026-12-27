@@ -5,16 +5,19 @@ import FramerCore
 struct RenderCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "render",
-        abstract: "Render screenshots from a JSON config (supports inset mode with title/subtitle)."
+        abstract: "Render screenshots from a JSON config, with titles, backgrounds and layouts.",
+        discussion: """
+            `framer init` writes a sample config. `framer help config` explains every key.
+            """
     )
 
-    @Option(name: [.short, .long], help: "Path to the JSON config.", completion: .file(extensions: ["json"]))
+    @Option(name: [.short, .long], help: "Path to the JSON config. Paths inside it are relative to its directory.", completion: .file(extensions: ["json"]))
     var config: String = "framer.json"
 
     @Option(name: [.short, .customLong("output-dir")], help: "Override the config's outputDirectory.", completion: .directory)
     var outputDir: String?
 
-    @Option(name: .long, parsing: .upToNextOption, help: "Only render entries whose output name or input basename matches.")
+    @Option(name: .long, parsing: .upToNextOption, help: "Only render entries whose output name or input file name, without its extension, matches. Ignores case. Takes several.")
     var only: [String] = []
 
     @OptionGroup var global: GlobalOptions

@@ -5,7 +5,16 @@ import FramerCore
 struct FrameCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "frame",
-        abstract: "Put screenshots into device frames (simple mode, no text)."
+        abstract: "Put screenshots into device frames, or show them as Mac windows.",
+        discussion: """
+            The device is detected from the screenshot's pixel size. Each output file is
+            named after its input.
+
+            Give both --width and --height for an exact canvas, one to follow the framed
+            image's aspect ratio, or neither for the screenshot's native size, which is
+            also the limit. Mac screenshots use 2880x1800, the Mac App Store's largest
+            size, instead of their native size.
+            """
     )
 
     @Argument(help: "Screenshot files (PNG or JPEG).", completion: .file(extensions: ["png", "jpg", "jpeg"]))
@@ -14,31 +23,31 @@ struct FrameCommand: AsyncParsableCommand {
     @Option(name: [.short, .customLong("output-dir")], help: "Directory for framed images.", completion: .directory)
     var outputDir: String = "framed"
 
-    @Option(name: .long, help: "Output width in pixels (default: screenshot width).")
+    @Option(name: .long, help: "Canvas width in pixels.")
     var width: Int?
 
-    @Option(name: .long, help: "Output height in pixels (default: screenshot height).")
+    @Option(name: .long, help: "Canvas height in pixels.")
     var height: Int?
 
     @Option(name: .long, help: "device: an Apple device frame. window: a frameless Mac window, for any size of screenshot.")
     var frame: FrameStyle = .device
 
-    @Option(name: .long, help: "Force a device, e.g. \"iPhone 17 Pro\". See list-devices.")
+    @Option(name: .long, help: "Force a device by name or alias, e.g. \"iPhone 17 Pro\". See list-devices.")
     var device: String?
 
-    @Option(name: .long, help: "Frame colour, e.g. \"Deep Blue\". Falls back to the device default.")
+    @Option(name: .long, help: "Frame colour, e.g. \"Deep Blue\". See list-devices. An unknown one falls back to the device's default.")
     var color: String?
 
-    @Option(name: .long, help: "Output format: png or jpeg.")
+    @Option(name: .long, help: "Output format. JPEG is flattened onto white if there is no background.")
     var format: OutputFormat = .png
 
-    @Option(name: .long, help: "Background: one hex colour or two or more comma-separated for a gradient, e.g. \"#1E3A8A,#9333EA\".")
+    @Option(name: .long, help: "One hex colour, or several comma-separated for a gradient, e.g. \"#1E3A8A,#9333EA\". (default: transparent)")
     var background: String?
 
-    @Option(name: .long, help: "Gradient angle in degrees (CSS convention; 180 = top to bottom).")
+    @Option(name: .long, help: "Gradient direction in degrees, as in CSS: 0 is bottom to top, 90 left to right, 180 top to bottom.")
     var angle: Double = 180
 
-    @Option(name: .long, help: "For landscape screenshots, which side the notch / Dynamic Island is on.")
+    @Option(name: .long, help: "The side the notch / Dynamic Island is on in landscape iPhone and iPad screenshots.")
     var landscapeSide: LandscapeSide = .left
 
     @OptionGroup var global: GlobalOptions

@@ -8,16 +8,22 @@ struct FramerCLI: AsyncParsableCommand {
         commandName: "framer",
         abstract: "Frame iOS, iPadOS and macOS screenshots in Apple device frames, or as Mac windows.",
         discussion: """
-            Frames are downloaded on demand from fastlane/frameit-frames and cached in
-            ~/Library/Caches/device-screenshot-framer (override with --cache-dir or FRAMER_CACHE_DIR).
+            `frame` frames screenshots as they are. `render` adds titles, backgrounds and
+            layouts from a JSON config; `framer help config` explains every key.
+
+            Each file written prints a line on stdout. A screenshot that fails prints its
+            reason on stderr and the rest still render; the exit status is then 1.
             """,
-        subcommands: [FrameCommand.self, RenderCommand.self, DownloadFramesCommand.self, ListDevicesCommand.self, InitCommand.self],
+        subcommands: [
+            FrameCommand.self, RenderCommand.self, InitCommand.self, ConfigCommand.self, ListDevicesCommand.self,
+            DownloadFramesCommand.self,
+        ],
         defaultSubcommand: FrameCommand.self
     )
 }
 
 struct GlobalOptions: ParsableArguments {
-    @Option(name: .long, help: "Directory for cached frames.", completion: .directory)
+    @Option(name: .long, help: "Directory for cached frames. (default: $FRAMER_CACHE_DIR, or ~/Library/Caches/device-screenshot-framer/frames)", completion: .directory)
     var cacheDir: String?
 
     @Flag(name: .long, help: "Never touch the network; fail if a frame is not cached.")
