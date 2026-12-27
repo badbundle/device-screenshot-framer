@@ -5,7 +5,7 @@ import FramerCore
 struct InitCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "init",
-        abstract: "Write a sample config file to get started with `framer render`."
+        abstract: "Write a sample config for `framer render`."
     )
 
     @Option(name: .long, help: "Where to write the config.", completion: .file(extensions: ["json"]))
